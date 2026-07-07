@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 新媒体新人培训手册</title>
+<style>
+  :root {
+    --bg-000: #ffffff;
+    --bg-100: #f8f8f6;
+    --bg-200: #f4f4f1;
+    --bg-300: #efeeed;
+    --bg-400: #e6e5e0;
+    --text-100: #121212;
+    --text-200: #373734;
+    --text-400: #7b7974;
+    --accent-brand: #d97757;
+    --accent-link: #2977d6;
+    --danger: #c0392b;
+    --warning: #a86b00;
+    --success: #3d7400;
+    --border-light: rgba(18,18,18,0.08);
+    --border-medium: rgba(18,18,18,0.12);
+    --border-strong: rgba(18,18,18,0.18);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-100);
+    color: var(--text-200);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 40px; }
+
+  /* ===== Top nav ===== */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(248,248,246,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-light);
+  }
+  .topnav-inner {
+    max-width: 1160px; margin: 0 auto; padding: 12px 40px;
+    display: flex; align-items: center; gap: 24px; overflow-x: auto;
+  }
+  .topnav .brand {
+    font-size: 14px; font-weight: 600; color: var(--text-100); white-space: nowrap;
+  }
+  .topnav .brand::before {
+    content: ""; display: inline-block; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--accent-brand); margin-right: 8px;
+    vertical-align: 1px;
+  }
+  .topnav a {
+    font-size: 13px; color: var(--text-400); text-decoration: none;
+    white-space: nowrap; padding: 4px 0;
+  }
+  .topnav a:hover { color: var(--text-100); }
+
+  /* ===== Hero ===== */
+  .hero { padding: 88px 40px 56px; text-align: center; }
+  .hero .eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent-brand); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 52px); font-weight: 300;
+    color: var(--text-100); letter-spacing: -0.02em; line-height: 1.25;
+  }
+  .hero .subtitle {
+    font-size: 17px; color: var(--text-400); max-width: 620px; margin: 16px auto 0;
+  }
+  .hero .meta {
+    margin-top: 28px; font-size: 13px; color: var(--text-400);
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  }
+  .hero .meta span { padding: 4px 12px; background: var(--bg-000); border: 1px solid var(--border-light); border-radius: 100px; }
+
+  /* ===== Key idea band ===== */
+  .keyband { padding: 0 40px 24px; }
+  .keyband-inner {
+    max-width: 880px; margin: 0 auto;
+    background: var(--bg-000); border: 1px solid var(--border-medium);
+    border-left: 3px solid var(--accent-brand);
+    border-radius: var(--radius-md); padding: 26px 32px;
+  }
+  .keyband-inner p { font-size: 16px; color: var(--text-200); }
+  .keyband-inner strong { color: var(--text-100); }
+
+  /* ===== Sections ===== */
+  section { padding: 64px 0 8px; }
+  .sec-label {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent-brand); margin-bottom: 10px;
+  }
+  section h2 {
+    font-size: 27px; font-weight: 600; color: var(--text-100);
+    letter-spacing: -0.01em; margin-bottom: 8px; line-height: 1.35;
+  }
+  .sec-intro { font-size: 15.5px; color: var(--text-400); max-width: 700px; margin-bottom: 32px; }
+  section h3 {
+    font-size: 18px; font-weight: 600; color: var(--text-100);
+    margin: 36px 0 12px;
+  }
+  section p { margin-bottom: 16px; font-size: 15.5px; }
+  section ul, section ol { margin: 0 0 16px 22px; font-size: 15.5px; }
+  section li { margin-bottom: 8px; }
+  section strong { color: var(--text-100); font-weight: 600; }
+  .muted { color: var(--text-400); font-size: 14px; }
+
+  /* ===== Cards ===== */
+  .card {
+    background: var(--bg-000); border: 1px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 26px 28px; margin-bottom: 16px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { border-color: var(--border-medium); box-shadow: var(--shadow-sm); }
+  .card h4 { font-size: 16px; font-weight: 600; color: var(--text-100); margin-bottom: 8px; }
+  .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+  .card ul, .card ol { margin-left: 20px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(217,119,87,0.1); color: var(--accent-brand);
+    font-size: 13px; font-weight: 600; margin-bottom: 12px;
+  }
+
+  /* ===== Tags ===== */
+  .tag {
+    display: inline-block; padding: 3px 10px; border-radius: var(--radius-sm);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+  }
+  .tag-brand { background: rgba(217,119,87,0.1); color: var(--accent-brand); }
+  .tag-blue { background: rgba(41,119,214,0.08); color: var(--accent-link); }
+  .tag-danger { background: rgba(192,57,43,0.08); color: var(--danger); }
+  .tag-success { background: rgba(61,116,0,0.08); color: var(--success); }
+
+  /* ===== Compare (good vs bad) ===== */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .compare .card { margin-bottom: 0; }
+  .compare .verdict { font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px; }
+  .compare .bad .verdict { color: var(--danger); }
+  .compare .good .verdict { color: var(--success); }
+
+  /* ===== Callout ===== */
+  .callout {
+    background: var(--bg-200); border: 1px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 20px 26px; margin: 20px 0;
+    font-size: 15px;
+  }
+  .callout.brand { border-left: 3px solid var(--accent-brand); }
+  .callout.warn { border-left: 3px solid var(--warning); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ===== Formula ===== */
+  .formula {
+    font-family: var(--font-mono); font-size: 14.5px;
+    background: var(--bg-200); border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm); padding: 14px 18px; margin: 12px 0 16px;
+    color: var(--text-100); overflow-x: auto; white-space: nowrap;
+  }
+
+  /* ===== Funnel / flow ===== */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 20px; }
+  .flow .step {
+    background: var(--bg-000); border: 1px solid var(--border-medium);
+    border-radius: 100px; padding: 7px 16px; font-size: 13.5px; color: var(--text-200);
+    white-space: nowrap;
+  }
+  .flow .arrow { color: var(--text-400); font-size: 14px; }
+  .flow .step.hot { border-color: rgba(217,119,87,0.45); color: var(--accent-brand); background: rgba(217,119,87,0.06); }
+
+  /* ===== Pools (traffic) ===== */
+  .pools { display: flex; align-items: flex-end; gap: 12px; margin: 24px 0 8px; }
+  .pool { flex: 1; text-align: center; }
+  .pool .bar {
+    background: var(--bg-400); border-radius: 8px 8px 0 0;
+    border: 1px solid var(--border-light); border-bottom: none;
+    transition: background .15s ease;
+  }
+  .pool:hover .bar { background: rgba(217,119,87,0.22); }
+  .pool .val { font-size: 15px; font-weight: 600; color: var(--text-100); margin-top: 10px; }
+  .pool .lbl { font-size: 12px; color: var(--text-400); }
+  .pool-caption { font-size: 13px; color: var(--text-400); text-align: center; margin-bottom: 24px; }
+
+  /* ===== Table ===== */
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: var(--bg-000); border: 1px solid var(--border-light); border-radius: var(--radius-md); overflow: hidden; }
+  th {
+    text-align: left; font-size: 12px; font-weight: 500; color: var(--text-400);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 12px 16px; border-bottom: 1px solid var(--border-medium);
+    background: var(--bg-200);
+  }
+  td { padding: 14px 16px; font-size: 14.5px; border-bottom: 1px solid var(--border-light); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-200); }
+
+  /* ===== Stats ===== */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+  .stat { background: var(--bg-000); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 24px 26px; }
+  .stat-value { font-size: 34px; font-weight: 300; color: var(--text-100); letter-spacing: -0.02em; line-height: 1.2; }
+  .stat-value em { font-style: normal; color: var(--accent-brand); }
+  .stat-label { font-size: 12.5px; color: var(--text-400); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 8px; }
+
+  /* ===== Checklist ===== */
+  .check-item {
+    display: flex; gap: 16px; background: var(--bg-000);
+    border: 1px solid var(--border-light); border-radius: var(--radius-md);
+    padding: 22px 26px; margin-bottom: 14px;
+  }
+  .check-item .box {
+    flex-shrink: 0; width: 30px; height: 30px; border-radius: var(--radius-sm);
+    background: rgba(217,119,87,0.1); color: var(--accent-brand);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 14px;
+  }
+  .check-item h4 { font-size: 15.5px; font-weight: 600; color: var(--text-100); margin-bottom: 4px; }
+  .check-item p { margin: 0; font-size: 14.5px; }
+
+  /* ===== Quotes ===== */
+  .quotes { columns: 2; column-gap: 16px; margin-top: 28px; }
+  .quote {
+    break-inside: avoid; background: var(--bg-000);
+    border: 1px solid var(--border-light); border-radius: var(--radius-md);
+    padding: 22px 26px; margin-bottom: 16px;
+  }
+  .quote p { font-size: 15px; color: var(--text-100); margin: 0; }
+  .quote::before {
+    content: "“"; display: block; font-size: 30px; line-height: 1;
+    color: var(--accent-brand); font-weight: 300; margin-bottom: 6px;
+    font-family: Georgia, serif;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    margin-top: 80px; padding: 36px 40px 48px;
+    border-top: 1px solid var(--border-light);
+    text-align: center; font-size: 13px; color: var(--text-400);
+  }
+
+  .divider { height: 1px; background: var(--border-light); margin: 56px 0 0; }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    .hero { padding: 48px 20px 36px; }
+    .hero h1 { font-size: 30px; }
+    .keyband { padding: 0 20px 20px; }
+    .keyband-inner { padding: 20px 22px; }
+    .topnav-inner { padding: 10px 20px; gap: 16px; }
+    .grid-2, .grid-3, .compare, .stats { grid-template-columns: 1fr; }
+    .quotes { columns: 1; }
+    .card { padding: 20px; }
+    section { padding: 44px 0 8px; }
+    .pools { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="brand">新人培训手册</span>
+    <a href="#thinking">思维框架</a>
+    <a href="#account">账号方法论</a>
+    <a href="#topic">选题</a>
+    <a href="#hook">内容与钩子</a>
+    <a href="#platform">平台机制</a>
+    <a href="#review">复盘</a>
+    <a href="#ability">能力要求</a>
+    <a href="#work">工作要求</a>
+    <a href="#todo">新人任务</a>
+    <a href="#quotes">金句</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">AI 新媒体 · 团队入职必读</div>
+  <h1>新人培训手册</h1>
+  <p class="subtitle">从思维框架到选题方法、平台机制与复盘文化——帮助你快速理解这个团队怎么思考、怎么工作。</p>
+  <div class="meta">
+    <span>整理自 2026-07-07 培训</span>
+    <span>主讲：钟志远</span>
+    <span>基于会议实时转写</span>
+  </div>
+</div>
+
+<div class="keyband">
+  <div class="keyband-inner">
+    <p><strong>这场培训真正想传递的，不只是"怎么发视频"，而是团队最看重的东西——思考问题的框架。</strong>核心信念是：只要思考方式是对的，结果不会偏差太多。团队每周开周会，重点讨论的就是大家思考问题的方式，而不只是数据结果。</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ============ 一、这份工作在做什么 ============ -->
+  <section id="intro">
+    <div class="sec-label">第一章</div>
+    <h2>这份工作到底在做什么</h2>
+    <p class="sec-intro">一句话：<strong style="color:var(--text-100)">我们做的是对普通人有价值的 AI 内容。</strong>当前主平台是小红书，同步视频号、抖音、公众号。</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>对普通人有价值</h4>
+        <p>我们的受众不是研究模型原理的小众技术圈，而是普通的 AI 使用者。内容以实操为主——看完能上手用起来、能解决实际问题，而不是拼时效的资讯通稿，也不是深奥的学术原理。</p>
+      </div>
+      <div class="card">
+        <h4>选题方向不设限</h4>
+        <p>AI 知识没有明确的"深浅"之分——只要你在深度使用、碰到问题、解决问题，就会自然产生有价值的内容。所以方向上不限制，但大思路要符合后面章节的方法论。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 二、思维框架 ============ -->
+  <section id="thinking">
+    <div class="sec-label">第二章 · 团队文化的核心</div>
+    <h2>思维框架：先想对方向，再想具体动作</h2>
+    <p class="sec-intro">做账号和做产品一样：一开始就想具体动作，必然考虑不周。正确的顺序是先搭大的思维框架，再往下拆。</p>
+
+    <h3>一切从目标开始</h3>
+    <p>"怎么做好一个新媒体账号"是个太宽泛的问题，答案取决于目标：如果目标是<strong>获客变现</strong>（比如最终卖保险），是一套思路；如果目标是<strong>涨粉、做大账号影响力</strong>，是另一套。这两个目标做出来的内容完全不同。我们当前阶段偏向后者：把内容做出好数据、把账号做起来。</p>
+
+    <h3>案例：抖音 VIP 付费思考题</h3>
+    <p>培训中用一道产品题演示了团队推崇的思考方式——<span class="muted">假设抖音每天免费只能刷 100 条视频，看更多要 100 元/月。日活 1 万、每天 100 人付费。你想提升付费，怎么做？</span></p>
+
+    <div class="compare">
+      <div class="card bad">
+        <div class="verdict">✕ 大多数人的第一反应</div>
+        <p>"把视频推得更好看""把限制从 100 条改成 50 条"——直接跳到具体产品方案，拍脑袋。</p>
+      </div>
+      <div class="card good">
+        <div class="verdict">✓ 团队推崇的思考方式</div>
+        <p>先拆公式看全局，再拆漏斗找到真正有提升空间的环节，最后才谈方案。</p>
+      </div>
+    </div>
+
+    <p><strong>第一层：拆收入公式。</strong>公式里每个环节的提升都能带来收入提升——先看清全局，再选要优化哪个变量。</p>
+    <div class="formula">总收入 = 付费人数 × 客单价 ； 付费人数 = 日活 × 付费比例</div>
+
+    <p><strong>第二层：拆付费路径漏斗。</strong>用数据看清每一步的转化率，再决定在哪一步发力。</p>
+    <div class="flow">
+      <span class="step">活跃</span><span class="arrow">→</span>
+      <span class="step">看视频</span><span class="arrow">→</span>
+      <span class="step">看满 100 条</span><span class="arrow">→</span>
+      <span class="step">看到付费弹窗</span><span class="arrow">→</span>
+      <span class="step hot">点击弹窗 2%</span><span class="arrow">→</span>
+      <span class="step">支付成功</span>
+    </div>
+
+    <div class="callout brand">
+      <p><strong>为什么这样拆很关键：</strong>比如"把弹窗提前到第 50 条"——如果每个用户本来就会刷满 100 条、都会看到弹窗，这个改动毫无意义。反过来，如果"看到弹窗 → 点击购买"的转化率只有 2%，这一步就有 98% 的提升空间。不看清漏斗，你可能在做错的事。</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4>95% 的 idea 不会上线</h4>
+        <p>你觉得"一定牛逼"的功能上线后毫无反应，是产品经理的日常。提前用数据看清楚，能避免做错的事。</p>
+      </div>
+      <div class="card">
+        <h4>不起眼的地方藏着巨大提升</h4>
+        <p>Facebook 早期做增长时，按钮从红色换成蓝色这种 AB 实验，把转化率从 1% 提到 2%，就是巨大的提升。可参考《增长黑客》。</p>
+      </div>
+    </div>
+    <p class="muted">这套"拆公式 + 拆漏斗 + 数据验证"的思路，贯穿我们做选题、做内容、做复盘的全过程。</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 三、账号方法论 ============ -->
+  <section id="account">
+    <div class="sec-label">第三章</div>
+    <h2>账号方法论：定位 → 画像 → 内容</h2>
+    <p class="sec-intro">一个账号不可能兼顾所有人——你不能既研究深奥的数学原理，又科普 1+1=2。粉丝要持续看你的内容，账号必须偏向一个方向。</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="num">1</span>
+        <h4>账号定位</h4>
+        <p>第一步永远是回答：我的账号面向什么样的人群？AI 泛人群？大学生？还是有基础想进阶的人？</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h4>用户画像</h4>
+        <p>年龄、城市、工作/学校、日常作息（直接决定<strong>发布时间</strong>——受众 12 点起床，你早上 6 点发就是错的）、兴趣标签（<strong>不局限于 AI</strong>，可以是游戏、金融、炒股）。</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h4>有价值的内容</h4>
+        <p>结合人群兴趣输出实操类内容。小红书创作者中心后台能看到真实的粉丝画像和兴趣标签，新人要去看。</p>
+      </div>
+    </div>
+
+    <h3>什么是有价值的内容</h3>
+    <div class="callout brand"><p><strong>第一原则：有价值的内容是第一条。无价值的内容可以不写。</strong></p></div>
+    <ul>
+      <li><strong>纯资讯类价值有限。</strong>"某模型发布了、能力 1234、跑分超过谁谁谁"——用户到处都能看到，为什么要看你？而且拼时效我们没有优势：平台方有内部信息源（比如混元 3 发布前一周内部就知道了）。</li>
+      <li><strong>现阶段做偏实操类内容</strong>，加上观点分享，让用户获取到确实有用的信息。</li>
+      <li><strong>把 AI 和目标人群的兴趣结合。</strong>同样是新模型发布：如果粉丝喜欢炒股，"用新模型帮我分析公司 / 选股"就是他们感兴趣的角度。资讯本身不值钱，"资讯 × 受众兴趣的实测"才值钱。</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 四、选题 ============ -->
+  <section id="topic">
+    <div class="sec-label">第四章 · 最重要的环节</div>
+    <h2>选题方法论</h2>
+    <p class="sec-intro">选题大概决定了一条视频数据的 60%。团队在选题上花的时间最多，要求也最严格。</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value"><em>60%</em></div>
+        <div class="stat-label">选题对视频数据的决定作用</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">3 条</div>
+        <div class="stat-label">交叉验证：三条同类爆款大概率是规律</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">10 天</div>
+        <div class="stat-label">直接复刻的对标要找最近 10 天的</div>
+      </div>
+    </div>
+
+    <h3>新手找选题的基本路径</h3>
+    <p>核心思路很朴素：<strong>找出做得好的人，研究他们是怎么做的</strong>——话题、钩子、结尾、引导关注的方式。就像教科书是前人整理下来的精华，研究爆款就是在做同样的事。以小红书为例：</p>
+    <div class="flow">
+      <span class="step">搜索联想词</span><span class="arrow">→</span>
+      <span class="step">按"最多点赞"排序</span><span class="arrow">→</span>
+      <span class="step">归纳内容类型</span><span class="arrow">→</span>
+      <span class="step hot">拆到具体选题</span>
+    </div>
+    <ol>
+      <li><strong>搜索联想词：</strong>搜"AI"看自动联想出什么——那就是平台上大家在关心的东西；再拿具体模型名（Claude、DeepSeek、Codex 等）搜，看各自的联想词（教程、安装、skills、付费方案、做网站……）。</li>
+      <li><strong>按最多点赞排序</strong>看头部内容，顺便感受各模型在平台上的热度差异。注意：小红书、抖音、视频号搜同一个词结果完全不同——每个平台的用户喜好不一样。</li>
+      <li><strong>归纳内容类型：</strong>比如 Codex 的热门内容可拆出 4-5 类（教程类、案例类、skill 推荐类……），这些类型在其他模型上大概率也成立。</li>
+      <li><strong>拆到具体选题：</strong>细到"Codex 的 10 个入门级用法"这种可直接执行的题目。</li>
+    </ol>
+
+    <h3>核心技巧：找"低粉爆款"</h3>
+    <div class="callout brand"><p><strong>低粉爆款 = 别人帮你做好的 AB 测试。</strong>一个博主发了很多选题，某条明显跑赢他的日常水平，说明这个选题本身有效。</p></div>
+    <ul>
+      <li>看一个账号的<strong>日常数据水平</strong>（比如平时 65 赞、200 赞、400 赞），再看它<strong>突然爆的那条</strong>（4000 赞、1.6 万赞）——看的是<strong>相对值，不是绝对值</strong>。</li>
+      <li><strong>反例：</strong>头部大博主发了条 2 万赞的内容，但他平时每条 3 万赞——这条其实是他的低谷，不能当爆款参考。</li>
+      <li><strong>一条爆款可能是概率事件</strong>，要多找几个同类爆款交叉验证："一条有可能是概率，两条可能是并集，三条大概率就是规律。"我们做的事就是把概率性变成确定性。</li>
+      <li>方法不限于小红书，抖音、推特上同样适用。另外，<strong>爆款视频的评论区是金矿</strong>——大家在追问什么，就是用户的核心诉求，也能直接产生下一个选题。</li>
+    </ul>
+
+    <h3>一个真实的失败复盘：标签一致性</h3>
+    <div class="callout warn">
+      <p>团队曾做过"Codex 热门 skills 合集"，数据不理想。复盘发现：<strong>不同 skill 面向不同人群</strong>——有的来自设计类博主（粉丝全是设计师），有的来自 coding 类博主。混在一个视频里，标签就是乱的，平台不知道推给谁。教训：找对标时要确认——<strong>对标账号的人群和我们一致吗？它火是因为这个 skill，还是因为结构？</strong>分析要透，不能只看表面数据。</p>
+    </div>
+
+    <h3>预判式选题：提前布局</h3>
+    <ul>
+      <li><strong>观察工具的生命周期：</strong>OpenClaw 早期爆发时，所有热门内容都是"怎么安装"——说明处在新手涌入期。可结合<strong>微信指数</strong>验证：搜索量高又处在前期，就是好时机。</li>
+      <li><strong>推演下一阶段：</strong>安装期过了，大家会问"能拿它干嘛、装哪些 skill"——提前布局使用向、进阶向内容。</li>
+      <li><strong>跨工具复刻：</strong>之前用 OpenClaw 做管理系统、做网站的内容火过，现在 Codex 火了，就用 Codex 复现一遍。题材验证过 + 工具是新热点 = 大概率有效。</li>
+      <li><strong>时效性：</strong>准备直接复刻的对标找最近 10 天的；做大盘分析（了解平台什么内容火）可以看最近半年。</li>
+    </ul>
+
+    <h3>每个选题都是一道"证明题"</h3>
+    <p>选题不是"我觉得会火"，而是像写议论文一样，用论据 1、2、3 证明它会火：</p>
+    <div class="card">
+      <h4>示例：证明"用 Codex 做 PPT 的 skill"这个选题</h4>
+      <ol>
+        <li>小红书上 Codex skill 类选题现在很火（附低粉爆款证据 2-3 条）；</li>
+        <li>我们账号后台的粉丝画像显示，粉丝有大量做 PPT 的需求 / 相关兴趣标签；</li>
+        <li>视频结构模仿两条已验证的爆款（开头是什么、中间是什么、结尾是什么）。</li>
+      </ol>
+      <p class="muted" style="margin-top:12px;">→ 所以我判断这条会有好数据。</p>
+    </div>
+    <p>但凡你决定做，就应该相信这条视频数据会好；<strong>如果心里没底，把"让你不确定的因素"明确找出来</strong>——那正是需要提前验证的地方。发出去之后，用结果来校验你的证明。</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 五、内容与钩子 ============ -->
+  <section id="hook">
+    <div class="sec-label">第五章</div>
+    <h2>内容与钩子：同样的素材，天差地别的数据</h2>
+    <p class="sec-intro">同样的信息量，两种讲法可以跑出完全不同的数据。假设你用新模型实测炒股，选中一只股票涨了 20%：</p>
+
+    <div class="compare">
+      <div class="card bad">
+        <div class="verdict">✕ 平庸的做法</div>
+        <p>"Claude 发布了新模型，它有 ABC 三大能力，跑分超过谁谁谁，我还实测了炒股，赚了 20%。"</p>
+        <p class="muted">开头是资讯，用户前 3 秒得到的信息是"又一条模型发布通稿"，划走。</p>
+      </div>
+      <div class="card good">
+        <div class="verdict">✓ 好的做法</div>
+        <p>"我用 AI 炒股赚了 20%。我用的是 Claude 刚发布的新模型，它是这么做到的……"</p>
+        <p class="muted">开头就是结果和利益点，用户会留下来。</p>
+      </div>
+    </div>
+
+    <h3>钩子的设计原则</h3>
+    <ul>
+      <li><strong>开头钩子（前 3-5 秒）决定用户留不留。</strong>前几秒必须有让你的目标群体停下来的东西。</li>
+      <li><strong>一个钩子的续航大约 20-30 秒。</strong>没有钩子用户 3-5 秒就走；有开头钩子能撑到 20-30 秒；视频更长（1-2 分钟）就要在中间继续埋钩子——不需要开头那么强，但必须有。</li>
+      <li>参考抖音的影视剪辑号：每一集结尾都给你一个钩子看下一集。看起来简单的内容，钩子都是设计过的。</li>
+    </ul>
+
+    <h3>前期做法：结构化复刻</h3>
+    <ol>
+      <li>找到已验证的爆款，拆成结构块：第 1 块是什么、第 2 块是什么、第 3 块是什么，开头钩子在哪、中间钩子在哪。</li>
+      <li><strong>模仿结构和钩子设计，而不是照搬内容。</strong>实测自己做（结果可能和原视频不一样）、画面自己的、文字自己的、案例换成更贴合我们受众的。</li>
+      <li>关于"会不会和别人太像"：模仿的是结构不是内容；大家做同一个题材很正常——看到别人的 PPT skill 火了，研究它的能力、看评论区大家关心什么、参考它的结构，然后做自己的实测。这不是抄袭，是站在已验证的框架上做增量。</li>
+    </ol>
+    <p class="muted">这个阶段的目标是找感觉：慢慢感觉到什么样的视频、什么样的结构是有效的。</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 六、平台机制 ============ -->
+  <section id="platform">
+    <div class="sec-label">第六章</div>
+    <h2>平台机制：理解流量是怎么来的</h2>
+    <p class="sec-intro">发布一条视频后，小红书根据账号标签、内容标签、用户标签做匹配，先推给一小批人，看数据表现打分，层层解锁更大的流量池。</p>
+
+    <div class="pools">
+      <div class="pool"><div class="bar" style="height:36px"></div><div class="val">200</div><div class="lbl">第一池</div></div>
+      <div class="pool"><div class="bar" style="height:64px"></div><div class="val">1000–2000</div><div class="lbl">第二池</div></div>
+      <div class="pool"><div class="bar" style="height:100px"></div><div class="val">1 万</div><div class="lbl">第三池</div></div>
+      <div class="pool"><div class="bar" style="height:150px"></div><div class="val">10 万</div><div class="lbl">第四池</div></div>
+    </div>
+    <div class="pool-caption">每一层数据好才会推向下一层 · 卡在哪个池子，流量就停在哪</div>
+
+    <ul>
+      <li>打分依据是分层的用户行为：<strong>曝光 → 点击</strong>（小红书里这是两回事）；<strong>互动行为</strong>（点赞、收藏、转发、留言）；<strong>更深的行为</strong>（点进主页、关注）。</li>
+      <li>很多人做小红书阅读量一直停在 200-300，就是第一个流量池没突破；我们自己有视频最终停在 5-6 万浏览，也是卡在了某一层。</li>
+      <li>意义：<strong>互动率极其重要</strong>（决定能否进下一个池子）；一条视频"没火"可能只是差一点没突破某个池子——复盘时要考虑这个概率因素。</li>
+    </ul>
+
+    <h3>各平台的关键差异</h3>
+    <table>
+      <thead>
+        <tr><th>平台</th><th>用户如何决定看不看</th><th>你要重点打磨什么</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>抖音 / 视频号</td>
+          <td>直接刷进视频流，基本不看封面和标题</td>
+          <td><span class="tag tag-brand">前几秒的内容钩子</span></td>
+        </tr>
+        <tr>
+          <td>小红书 / B 站</td>
+          <td>瀑布流里刷到，看封面和标题决定点不点<span class="muted">（小红书的单独视频流逻辑接近抖音）</span></td>
+          <td><span class="tag tag-brand">封面 + 标题</span></td>
+        </tr>
+        <tr>
+          <td>公众号</td>
+          <td>消息列表里只能看到标题</td>
+          <td><span class="tag tag-brand">标题</span>，几乎是唯一入口</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="muted">同一个内容分发到不同平台，不能无脑照搬——至少封面、标题、开头要按平台特性调整。</p>
+
+    <h3>爆款的底层：击中心理，而不是说服理性</h3>
+    <ul>
+      <li>用户决定"看不看"的那 3 秒，<strong>不是理性思考</strong>。没有人会在刷到视频的瞬间分析"这对我的工作有没有用"——那是条件反射，是感性过程。</li>
+      <li>对应《思考，快与慢》的两套系统：刷视频时大脑处于<strong>快思考 / "自动驾驶"状态</strong>。我们做内容，本质是研究<strong>用什么形式能让自动驾驶的大脑停下来</strong>。</li>
+      <li>经典案例：五六年前刷屏的《你的同龄人正在抛弃你》——击中的是<strong>被剥夺感</strong>，可能还叠加社会认同等心理。挖任何大爆款，背后往往是多个心理机制的叠加。</li>
+      <li>现阶段不一定能把每条爆款的心理机制分析透，<strong>摸不透的阶段就去摸</strong>——做得久了，你会逐渐知道什么样的内容因为什么原因而火。</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 七、复盘 ============ -->
+  <section id="review">
+    <div class="sec-label">第七章 · 周会最看重的部分</div>
+    <h2>复盘文化：现象 ≠ 结论</h2>
+    <p class="sec-intro">我们不接受感性归因，要求理性验证。视频没火，"因为我的声音比别人小"——这是你观察到的现象，不是结论。大多数人的问题就是把现象直接输出成了结论。</p>
+
+    <h3>正确的做法：设计验证（以"怀疑声音有问题"为例）</h3>
+    <div class="grid-3">
+      <div class="card">
+        <span class="num">1</span>
+        <h4>对标比较</h4>
+        <p>找 10 个数据好的对标账号，看他们的音量、音调在什么区间，再看自己在不在区间内。大家都在 5-10 之间波动、你是 6，那声音就不是问题。</p>
+      </div>
+      <div class="card">
+        <span class="num">2</span>
+        <h4>工具量化</h4>
+        <p>用专业音频工具把声音拆成频率等指标，和 10 个对标账号的声音放进同一个工具对比。团队实际做过，结论是声音问题不大。</p>
+      </div>
+      <div class="card">
+        <span class="num">3</span>
+        <h4>直接测试</h4>
+        <p>把对标账号里效果好的声音替换到你的视频上，重发一遍看数据。新媒体不像做产品——换个声音重发的成本极低，<strong>能测就直接测</strong>。</p>
+      </div>
+    </div>
+
+    <h3>复盘的完整闭环</h3>
+    <div class="flow">
+      <span class="step">选题（证明题）</span><span class="arrow">→</span>
+      <span class="step">制作</span><span class="arrow">→</span>
+      <span class="step">发布</span><span class="arrow">→</span>
+      <span class="step hot">观察数据</span><span class="arrow">→</span>
+      <span class="step">归因验证</span><span class="arrow">→</span>
+      <span class="step">沉淀规律</span>
+    </div>
+    <ul>
+      <li>火了：总结为什么火，也要找出 1、2、3。</li>
+      <li>没火：漏了什么？模仿得不够彻底？哪里和对标不一样？还是只是没突破流量池的概率问题？</li>
+    </ul>
+    <div class="callout brand">
+      <p><strong>成熟的标志：</strong>一条视频发出去之前，你就大概知道它会不会火。前期做不到很正常，但每一次复盘都要朝这个方向积累。</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 八、能力要求 ============ -->
+  <section id="ability">
+    <div class="sec-label">第八章</div>
+    <h2>能力要求：深度使用 AI 是输出好内容的前提</h2>
+    <p class="sec-intro">团队不会布置"做个自己的项目"这类任务，但对 AI 产品的深入使用是你能输出好内容的前提——这部分靠自驱。</p>
+
+    <h3>主讲人自己的示范</h3>
+    <p>他日常大量用 AI 解决实际问题。例子：自己搭了一套<strong>简历筛选系统</strong>——因为人事推简历太多没时间看，而且他发现自己判断简历时偏感性、标准不严格。系统让人事自助上传简历和项目，按团队关注的维度做客观判断，还能根据简历生成针对性面试问题、把面试录音塞回去做分析。</p>
+    <div class="callout brand">
+      <p>这也侧面告诉你，团队招人和评价人看的维度是：<strong>自我驱动力、逻辑能力、学习能力、是否深度用 AI</strong>。</p>
+    </div>
+
+    <h3>什么叫"深度测评"</h3>
+    <p>同样是测评一个新模型，不同人测出来的深度完全不一样。差距来自：<strong>善于提问、刨根问底、有动手能力。</strong></p>
+    <div class="compare">
+      <div class="card bad">
+        <div class="verdict">✕ 浅的测法</div>
+        <p>随便弄两个项目（做个游戏、做个管理系统）跑一跑，感受一下。被问到两个模型的区别时，只能说"这个回答更口语化一点"。</p>
+      </div>
+      <div class="card good">
+        <div class="verdict">✓ 深的测法</div>
+        <p>针对某项具体能力（如逻辑能力）设计能真正校验它的题目，并<strong>排除干扰变量</strong>（有的模型能调外部组件，有的不能——要控制变量）。</p>
+      </div>
+    </div>
+    <ul>
+      <li><strong>团队实际用过的方法——加噪音测试：</strong>给模型 10 个文件，其中 2 个的信息是错的（说 B&gt;A），问它 A 是否大于 B。人看完能判断出正确答案，模型能不能？这种题能真正区分模型逻辑能力的强弱。</li>
+      <li><strong>懂模型的标准：</strong>能答到参数规模差异、长程任务处理能力差异，以及<strong>为什么</strong>——比如是不是 agentic 协作机制的差异导致的。研究到这个程度，才算把模型摸透。</li>
+      <li>经典例子：早期大模型数不对"一串字母里有几个 a"，本质是模型逐 token 生成，让它对自身输出做计数逻辑不是它擅长的任务形态。能讲清这种原理，就是深度的体现。</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 九、工作要求 ============ -->
+  <section id="work">
+    <div class="sec-label">第九章 · 务必记住</div>
+    <h2>工作要求与流程</h2>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value"><em>3–4</em> 条</div>
+        <div class="stat-label">每人每两周产出的成型视频</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">1–2 分钟</div>
+        <div class="stat-label">视频时长基准</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">小红书</div>
+        <div class="stat-label">主平台 · 其他平台同步分发</div>
+      </div>
+    </div>
+
+    <h3>选题流程：先证明，再动手</h3>
+    <div class="flow">
+      <span class="step">选题写成文（论证）</span><span class="arrow">→</span>
+      <span class="step">发给负责人讨论</span><span class="arrow">→</span>
+      <span class="step">确认可做</span><span class="arrow">→</span>
+      <span class="step">定视频结构</span><span class="arrow">→</span>
+      <span class="step hot">制作发布</span>
+    </div>
+    <ul>
+      <li>选题的证明 = 对标数据 + 受众匹配 + 结构参考。</li>
+      <li><strong>结构不要在选题确认前做得太细</strong>，因为选题可能被毙；确认后再定"开头钩子是什么、中间是什么、结尾是什么"。</li>
+      <li>某条视频要花特别多时间（一周以上）时，<strong>提前和负责人说</strong>，先对齐再投入。</li>
+    </ul>
+
+    <h3>平台分发与协作</h3>
+    <ul>
+      <li>主平台<strong>小红书</strong>（主要研究对象），此前研究过视频号，抖音等平台<strong>同步发</strong>。</li>
+      <li>视频对应的<strong>公众号文章同步产出</strong>（做视频时素材都在，写文章是顺手的事）。<span class="tag tag-blue">注意</span> 负责人提到近期可能削减公众号文章数量，以最新要求为准。</li>
+      <li>公众号和视频平台的方法论大部分相通，区别主要在：<strong>公众号靠标题，视频靠前几秒</strong>。</li>
+      <li>目前每人从零到一独立完成一条视频/一篇文章；后续可能探索分工协作（有人做案例实操、有人做素材剪辑），仍在摸索中。</li>
+      <li>每周有<strong>周会</strong>，重点讨论思考方式和复盘质量。有问题随时找负责人，选题、结构都可以随时对。</li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 十、新人任务 ============ -->
+  <section id="todo">
+    <div class="sec-label">第十章</div>
+    <h2>新人入职后立刻要做的三件事</h2>
+
+    <div style="margin-top:28px;">
+      <div class="check-item">
+        <div class="box">1</div>
+        <div>
+          <h4>过一遍微盘资料</h4>
+          <p>加入"写作经验"相关的群，微盘里沉淀了大量文档（怎么找选题、怎么挖需求等）。以公众号经验为主，但和视频相通——区别见第九章。</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="box">2</div>
+        <div>
+          <h4>结构化拆解小红书 AI 热门内容</h4>
+          <p>用第四章的方法（联想词 → 最多点赞 → 归类），产出一份结构化分析——热门内容分哪几个类别？每个类别下有哪些代表内容？是谁发的？</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="box">3</div>
+        <div>
+          <h4>了解自家账号</h4>
+          <p>登录小红书创作者中心和公众号后台，弄清楚我们账号的受众画像和兴趣标签。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============ 金句 ============ -->
+  <section id="quotes">
+    <div class="sec-label">附录</div>
+    <h2>培训中的关键金句</h2>
+    <div class="quotes">
+      <div class="quote"><p>只要你思考方式是对的，结果不会偏差太多。</p></div>
+      <div class="quote"><p>有价值的内容是第一条。无价值的内容可以不写。</p></div>
+      <div class="quote"><p>选题大概决定了你这条视频数据的 60%。</p></div>
+      <div class="quote"><p>低粉爆款 = 别人帮你做好的 AB 测试。</p></div>
+      <div class="quote"><p>一条有可能是概率，两条可能是并集，三条大概率就是规律。</p></div>
+      <div class="quote"><p>把概率性变成确定性。</p></div>
+      <div class="quote"><p>我们做账号，就是研究怎么让"自动驾驶"的大脑停下来。</p></div>
+      <div class="quote"><p>很多人把现象说成了结论。现象需要验证，才能成为结论。</p></div>
+      <div class="quote"><p>每个选题都是一道证明题。但凡你决定做，你就应该相信它的数据会好；如果不确定，把让你不确定的因素找出来。</p></div>
+      <div class="quote"><p>产品经理 95% 的 idea 不会上线——新媒体的好处是测试成本极低，怀疑什么就直接测。</p></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  整理自 2026 年 7 月 7 日新人培训（主讲：钟志远）· 基于会议实时转写 · 内部资料，供新媒体管培生入职学习使用
+</footer>
+
+</body>
+</html>
